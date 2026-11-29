@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#17172b" />
+		<title>TicketHub</title>
+		<link rel="stylesheet" href="/assets/styles.css" />
+	</head>
+	<body>
+		<header class="topbar">
+			<a class="brand" href="#"><span class="brand-mark">T</span> TicketHub</a>
+			<div id="session" class="session"></div>
+		</header>
+		<main class="container">
+			<section id="authView" class="auth-layout">
+				<div class="hero">
+					<span class="eyebrow">EVENTS · EXPERIENCES · MEMORIES</span>
+					<h1>Your next great<br /><span>experience starts here.</span></h1>
+					<p>Discover events, reserve your seats and manage bookings in one place.</p>
+				</div>
+				<div class="panel auth-panel">
+					<div class="tabs">
+						<button class="tab active" data-auth="login">Login</button
+						><button class="tab" data-auth="register">Register</button>
+					</div>
+					<form id="loginForm" class="form">
+						<label>Username<input name="username" required autocomplete="username" /></label
+						><label
+							>Password<input
+								name="password"
+								type="password"
+								required
+								autocomplete="current-password" /></label
+						><button class="primary">Sign in</button>
+						<div class="demo">
+							<b>Demo accounts</b><button type="button" data-demo="admin">Admin</button
+							><button type="button" data-demo="organizer">Organizer</button
+							><button type="button" data-demo="customer">Customer</button>
+						</div>
+					</form>
+					<form id="registerForm" class="form hidden">
+						<label>Full name<input name="fullName" required /></label
+						><label>Username<input name="username" minlength="3" required /></label
+						><label>Password<input name="password" type="password" minlength="8" required /></label
+						><button class="primary">Create customer account</button>
+					</form>
+				</div>
+			</section>
+			<section id="appView" class="hidden">
+				<nav class="nav">
+					<button class="navbtn active" data-view="events">Events</button
+					><button class="navbtn" data-view="reservations">Reservations</button
+					><button class="navbtn admin-only hidden" data-view="admin">Admin</button
+					><button class="navbtn" data-view="jwt">JWT Inspector</button>
+				</nav>
+				<section id="eventsView" class="view">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">WHAT'S HAPPENING</span>
+							<h2>Explore events</h2>
+						</div>
+						<button id="newEvent" class="primary staff-only hidden">＋ New event</button>
+					</div>
+					<div class="toolbar">
+						<input id="search" placeholder="Search events..." /><button id="searchBtn" class="secondary">
+							Search
+						</button>
+					</div>
+					<div id="eventFormWrap" class="panel hidden">
+						<h3 id="eventFormTitle">Create event</h3>
+						<form id="eventForm" class="form grid-form">
+							<input type="hidden" name="id" /><label>Event name<input name="name" required /></label
+							><label>Venue<input name="venue" required /></label
+							><label>Date & time<input name="eventDate" type="datetime-local" required /></label
+							><label>Total seats<input name="totalSeats" type="number" min="1" required /></label
+							><label
+								>Ticket price<input name="ticketPrice" type="number" min="0" step="0.01" required
+							/></label>
+							<div class="actions">
+								<button class="primary">Save event</button
+								><button type="button" id="cancelEventForm" class="secondary">Cancel</button>
+							</div>
+						</form>
+					</div>
+					<div id="eventsGrid" class="cards"></div>
+				</section>
+				<section id="reservationsView" class="view hidden">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">YOUR ACTIVITY</span>
+							<h2>Reservations</h2>
+						</div>
+						<button id="refreshReservations" class="secondary">Refresh</button>
+					</div>
+					<div id="reservationsList" class="panel"></div>
+				</section>
+				<section id="adminView" class="view hidden">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">CONTROL CENTER</span>
+							<h2>Administration</h2>
+						</div>
+						<button id="refreshAdmin" class="secondary">Refresh</button>
+					</div>
+					<div id="stats" class="stats"></div>
+					<div class="panel">
+						<h3>Users</h3>
+						<div id="usersList"></div>
+					</div>
+				</section>
+				<section id="jwtView" class="view hidden">
+					<div class="section-head">
+						<div>
+							<span class="eyebrow">SECURITY TOOLS</span>
+							<h2>JWT Inspector</h2>
+						</div>
+					</div>
+					<div class="panel">
+						<label>Current JWT<textarea id="jwtToken" rows="4" readonly></textarea></label>
+						<div class="actions">
+							<button id="decodeJwt" class="secondary">Decode token</button
+							><button id="tamperJwt" class="danger">Tamper signature (test)</button>
+						</div>
+						<pre id="jwtOutput" class="jwt-output">Token details will appear here.</pre>
+						<p class="muted">A modified signature must be rejected by the server with HTTP 401.</p>
+					</div>
+				</section>
+			</section>
+			<div id="toast" class="toast hidden"></div>
+		</main>
+		<footer>TicketHub · Full-Stack Software Development Lab 09</footer>
+		<script src="/assets/app.js"></script>
+	</body>
+</html>
